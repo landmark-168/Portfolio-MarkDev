@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Resume and CV for Korawit Suttihtham, React and web application developer.">
+<title>Resume / CV — Korawit Suttihtham</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+  body{min-height:100vh;background:radial-gradient(ellipse at 15% 0%,rgba(139,92,246,.16),transparent 40%),var(--bg)}
+  .resume{max-width:960px;margin:0 auto;padding:96px 24px 48px}
+  .resume-image{width:min(100%,768px);margin:0 auto}
+  .resume-image img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+  @page{size:A4;margin:8mm}
+  @media print{
+    body{background:#fff!important;color:#18181b!important}
+    .resume{max-width:none;padding:0}
+    .resume-image{width:100%}
+    .resume-image img{width:auto;height:auto;max-width:100%;max-height:281mm;margin:0 auto;border-radius:0;box-shadow:none}
+    .no-print{display:none!important}
+  }
+</style>
+</head>
+<body>
+<main class="resume">
+  <div class="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
+    <a href="index.html#portfolio" class="ghost-btn rounded-full px-5 py-2.5 text-sm font-semibold">← Back to portfolio</a>
+    <button type="button" onclick="window.print()" class="glow-btn rounded-full px-5 py-2.5 text-sm font-semibold text-white">Print / Save as PDF</button>
+  </div>
+  <figure class="resume-image">
+    <img src="assets/resume-cv.png" alt="Resume and CV for Korawit Sutthitham">
+  </figure>
+</main>
+</body>
+</html>

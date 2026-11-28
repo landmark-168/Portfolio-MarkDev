@@ -1,0 +1,50 @@
+const PROJECTS = [
+  {
+    id: "smartpos",
+    mark: "POS",
+    n: "SmartPOS Platform",
+    g: "from-violet-600/60 to-indigo-900/60",
+    d: "A cloud-based, multi-tenant restaurant management and point-of-sale platform.",
+    summary: "SmartPOS brings restaurant operations together in one platform, from store management and front-counter sales to kitchen order tracking and QR-based customer ordering.",
+    f: [
+      "Manage restaurants, menus, tables, stock, staff, promotions, and sales reports.",
+      "Process orders, bills, and cash or PromptPay payments at the point of sale.",
+      "Track kitchen orders in a real-time Kitchen Display System with sound alerts.",
+      "Let customers scan table QR codes to order for dine-in, takeaway, or delivery.",
+      "Support Thai and English throughout the application."
+    ],
+    t: ["React", "TypeScript", "Tailwind CSS", "Supabase", "PostgreSQL"],
+    github: "https://github.com/landmark-168/SmartPOS-Platfrom"
+  },
+  {
+    id: "aimatchskills",
+    mark: "AI",
+    n: "AImatchSkills",
+    g: "from-cyan-500/50 to-blue-900/60",
+    d: "A three-day hackathon prototype for assessing skills and visualizing results.",
+    summary: "AImatchSkills turns skill-assessment results into interactive profiles, helping users explore strengths through clear radar and bar charts. The prototype was selected by SEDA for enterprise development.",
+    f: [
+      "Visualize skill profiles with interactive Chart.js radar and bar charts.",
+      "Build and present a working web-app prototype during a three-day hackathon.",
+      "Selected by SEDA for enterprise development."
+    ],
+    t: ["HTML5", "CSS3", "JavaScript", "Chart.js"],
+    github: "https://github.com/landmark-168/futureready-ai"
+  },
+  {
+    id: "healthyme",
+    mark: "HM",
+    n: "HealthyMe",
+    g: "from-emerald-500/50 to-teal-900/60",
+    d: "A web app for exploring food nutrition and exercise programs.",
+    summary: "HealthyMe is an online fitness and wellness application with user accounts, food and calorie information, and guided exercise programs. Administrators can manage food entries and workout content.",
+    f: [
+      "Browse and search food entries with calorie and serving information.",
+      "View exercise programs and their descriptions and video content.",
+      "Provide user sign-in and registration flows.",
+      "Manage food and exercise-program content through administration pages."
+    ],
+    t: ["PHP", "MySQL", "HTML5", "CSS3", "JavaScript"],
+    github: "https://github.com/landmark-168/HealthyMe"
+  }
+];
