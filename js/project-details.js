@@ -37,7 +37,7 @@ function createPreviewImage(project, screen, index) {
   if (screen.image) return screen.image;
 
   const accent = /^#[\da-f]{6}$/i.test(project.accent || "") ? project.accent : "#8B5CF6";
-  const safe = escapeProjectHtml;
+  const safe = value => escapeProjectHtml(SiteUI.t(value));
   const metricCards = screen.metrics.map(([label, value, note], cardIndex) => {
     const x = 216 + cardIndex * 239;
     return `<rect x="${x}" y="132" width="224" height="96" rx="14" fill="#121a2b" stroke="#243047"/>
@@ -67,37 +67,37 @@ function createPreviewImage(project, screen, index) {
     <rect x="20" y="24" width="32" height="32" rx="10" fill="${accent}"/>
     <path d="M29 40h14M36 33v14" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
     <text x="64" y="39" fill="#f4f7fc" font-size="12" font-weight="700">${safe(project.n.toUpperCase())}</text>
-    <text x="64" y="54" fill="#75839b" font-size="8">WORKSPACE</text>
+    <text x="64" y="54" fill="#75839b" font-size="8">${safe("WORKSPACE")}</text>
     ${navigation.map((item, navIndex) => `<rect x="14" y="${88 + navIndex * 43}" width="156" height="34" rx="9" fill="${navIndex === index % navigation.length ? accent : "transparent"}" opacity="${navIndex === index % navigation.length ? ".2" : "1"}"/>
       <circle cx="32" cy="${105 + navIndex * 43}" r="5" fill="${navIndex === index % navigation.length ? accent : "#526078"}"/>
       <text x="48" y="${109 + navIndex * 43}" fill="${navIndex === index % navigation.length ? "#f5f7fb" : "#8996aa"}" font-size="11">${safe(item)}</text>`).join("")}
     <line x1="18" y1="286" x2="166" y2="286" stroke="#202a3d"/>
-    <text x="24" y="313" fill="#617087" font-size="9" letter-spacing="1.5">YOUR WORKSPACE</text>
+    <text x="24" y="313" fill="#617087" font-size="9" letter-spacing="1.5">${safe("YOUR WORKSPACE")}</text>
     <circle cx="34" cy="562" r="15" fill="${accent}" opacity=".28"/>
     <text x="34" y="566" fill="#f4f7fc" font-size="10" text-anchor="middle">M</text>
-    <text x="58" y="560" fill="#dce4ef" font-size="10">Mark</text>
-    <text x="58" y="574" fill="#718096" font-size="8">Administrator</text>
-    <text x="216" y="46" fill="#72819a" font-size="10">WORKSPACE  /  ${safe(project.n.toUpperCase())}</text>
+    <text x="58" y="560" fill="#dce4ef" font-size="10">${safe("Mark")}</text>
+    <text x="58" y="574" fill="#718096" font-size="8">${safe("Administrator")}</text>
+    <text x="216" y="46" fill="#72819a" font-size="10">${safe("WORKSPACE")}  /  ${safe(project.n.toUpperCase())}</text>
     <text x="216" y="86" fill="#f5f7fb" font-size="25" font-weight="700">${safe(screen.title)}</text>
-    <text x="216" y="108" fill="#8794a9" font-size="11">A quick look at what's happening in your workspace</text>
+    <text x="216" y="108" fill="#8794a9" font-size="11">${safe("A quick look at what's happening in your workspace")}</text>
     <rect x="820" y="40" width="112" height="31" rx="9" fill="#151e2f" stroke="#27334a"/>
-    <text x="876" y="60" fill="#c5cfdd" font-size="10" text-anchor="middle">This week  ▾</text>
+    <text x="876" y="60" fill="#c5cfdd" font-size="10" text-anchor="middle">${safe("This week  ▾")}</text>
     ${metricCards}
     <rect x="216" y="250" width="476" height="315" rx="15" fill="#101827" stroke="#243047"/>
     <text x="238" y="280" fill="#edf2f8" font-size="13" font-weight="700">${safe(screen.chart)}</text>
-    <text x="238" y="299" fill="#718096" font-size="9">Last 8 days</text>
+    <text x="238" y="299" fill="#718096" font-size="9">${safe("Last 8 days")}</text>
     ${[0, 1, 2, 3].map(line => `<line x1="238" y1="${340 + line * 49}" x2="670" y2="${340 + line * 49}" stroke="#202a3d"/>`).join("")}
     ${bars}
     <rect x="710" y="250" width="222" height="315" rx="15" fill="#101827" stroke="#243047"/>
     <text x="728" y="280" fill="#edf2f8" font-size="13" font-weight="700">${safe(screen.panel)}</text>
-    <text x="728" y="299" fill="#718096" font-size="9">Updated just now</text>
+    <text x="728" y="299" fill="#718096" font-size="9">${safe("Updated just now")}</text>
     ${rows}
-    <text x="216" y="586" fill="#66758c" font-size="8" letter-spacing="1.4">${safe(project.id.toUpperCase())}  ·  UI CONCEPT PREVIEW</text>
+    <text x="216" y="586" fill="#66758c" font-size="8" letter-spacing="1.4">${safe(project.id.toUpperCase())}  ·  ${safe("UI CONCEPT PREVIEW")}</text>
   </svg>`;
   return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
 }
 
-function setupProjectGallery(gallery) {
+function setupProjectGallery(gallery, project, previews) {
   const slides = [...gallery.querySelectorAll(".project-gallery-slide")];
   const dots = [...gallery.querySelectorAll("[data-gallery-dot]")];
   const caption = gallery.querySelector("[data-gallery-caption]");
@@ -107,6 +107,7 @@ function setupProjectGallery(gallery) {
   let activeIndex = 0;
   let timer = null;
   let manuallyPaused = reducedMotion.matches;
+  let activeLanguage = SiteUI.language;
   let isHovered = false;
   let hasFocus = false;
   let swipeStart = null;
@@ -202,6 +203,13 @@ function setupProjectGallery(gallery) {
     }
   });
   document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
+  window.addEventListener("sitepreferenceschange", event => {
+    if (event.detail.language === activeLanguage) return;
+    activeLanguage = event.detail.language;
+    slides.forEach((slide, index) => {
+      slide.querySelector("img").src = createPreviewImage(project, previews[index], index);
+    });
+  });
 
   goTo(0);
   toggle.setAttribute("aria-label", manuallyPaused ? "Play slideshow" : "Pause slideshow");
@@ -263,5 +271,5 @@ if (!project) {
       </div>
     </article>
   </main>`;
-  document.querySelectorAll("[data-project-gallery]").forEach(setupProjectGallery);
+  document.querySelectorAll("[data-project-gallery]").forEach(gallery => setupProjectGallery(gallery, project, previews));
 }

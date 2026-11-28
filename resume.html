@@ -7,6 +7,7 @@
 <title>Resume / CV — Korawit Suttihtham</title>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="js/site-controls.js"></script>
 <link rel="stylesheet" href="styles.css">
 <style>
   body{min-height:100vh;background:radial-gradient(ellipse at 15% 0%,rgba(139,92,246,.16),transparent 40%),var(--bg)}
@@ -15,6 +16,7 @@
   .resume-image img{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 24px 70px rgba(0,0,0,.45)}
   @page{size:A4;margin:8mm}
   @media print{
+    #site-controls-root{display:none!important}
     body{background:#fff!important;color:#18181b!important}
     .resume{max-width:none;padding:0}
     .resume-image{width:100%}
@@ -23,7 +25,8 @@
   }
 </style>
 </head>
-<body>
+<body class="resume-page">
+<div id="site-controls-root"></div>
 <main class="resume">
   <div class="no-print mb-5 flex flex-wrap items-center justify-between gap-3">
     <a href="index.html#portfolio" class="ghost-btn rounded-full px-5 py-2.5 text-sm font-semibold">← Back to portfolio</a>

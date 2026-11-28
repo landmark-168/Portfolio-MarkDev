@@ -27,7 +27,7 @@ function Tilt3D() {
     <div class="scene w-full flex items-center justify-center h-[440px] md:h-[520px]">
       <div ref=${ref} class="p3d relative w-[300px] sm:w-[340px] h-[380px]" style=${{ willChange: "transform" }}>
         <div class="absolute -inset-10 rounded-full blur-3xl opacity-40" style=${{ background: "radial-gradient(circle,var(--acc),transparent 65%)", transform: "translateZ(-80px)" }}></div>
-        <div class="absolute inset-0 rounded-3xl p-6 flex flex-col" style=${{ background: "linear-gradient(160deg,rgba(39,39,42,.9),rgba(15,15,18,.95))", border: "1px solid var(--line)", boxShadow: "0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(139,92,246,.25)" }}>
+        <div class="hero-code-card absolute inset-0 rounded-3xl p-6 flex flex-col" style=${{ background: "linear-gradient(160deg,rgba(39,39,42,.9),rgba(15,15,18,.95))", border: "1px solid var(--line)", boxShadow: "0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(139,92,246,.25)" }}>
           <div class="flex gap-2 mb-5"><span class="w-3 h-3 rounded-full bg-red-400/80"></span><span class="w-3 h-3 rounded-full bg-yellow-400/80"></span><span class="w-3 h-3 rounded-full bg-green-400/80"></span></div>
           <div class="mono text-[13px] leading-7 p3d" style=${{ transform: "translateZ(40px)" }}>
             ${code.map(([a, b], i) => html`<div key=${i}><span style=${{ color: i === 0 ? "#C4B5FD" : "#22D3EE" }}>${a}</span><span class="text-zinc-300">${b}</span></div>`)}
@@ -242,6 +242,6 @@ function Typed() {
     else setS({ i: (s.i + 1) % TYPED.length, n: 0, del: false });
     return () => clearTimeout(t);
   }, [s]);
-  return html`<span>I build ${TYPED[s.i].slice(0, s.n)}<span class="animate-pulse">▍</span></span>`;
+  return html`<span data-typed-copy>I build ${TYPED[s.i].slice(0, s.n)}<span class="animate-pulse">▍</span></span>`;
 }
 

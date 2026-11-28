@@ -8,7 +8,7 @@ function Navbar() {
   const tog = () => { const n = !on; Snd.on = n; setOn(n); if (n) Snd.play(); };
   return html`<${React.Fragment}>
     <a href='#home' class='fixed hidden md:block z-50 text-xl font-bold tracking-tight' style=${{ top: 'calc(env(safe-area-inset-top,0px) + 28px)', left: 28 }}>Mark<span style=${{ color: 'var(--acc)' }}>Dev</span>.</a>
-    <nav class='fixed left-1/2 z-50 flex items-center gap-1 rounded-full p-1.5' style=${{ top: 'calc(env(safe-area-inset-top,0px) + 16px)', transform: 'translateX(-50%)', maxWidth: 'calc(100vw - 12px)', ...liquid }}>
+    <nav class='primary-nav fixed left-1/2 z-50 flex items-center gap-1 rounded-full p-1.5' style=${{ top: 'calc(env(safe-area-inset-top,0px) + 16px)', transform: 'translateX(-50%)', maxWidth: 'calc(100vw - 12px)', ...liquid }}>
       ${links.map(l => { const id = l.toLowerCase(), a = act === id; return html`<a key=${l} href=${'#' + id} class=${'px-2 min-[400px]:px-3 sm:px-4 py-2 rounded-full text-[12px] min-[400px]:text-[13px] sm:text-sm font-semibold transition ' + (a ? 'text-white' : 'text-zinc-400 hover:text-white')} style=${a ? { background: 'rgba(120,160,255,.16)', boxShadow: 'inset 0 0 0 1px rgba(160,190,255,.35), inset 0 1px 1px rgba(255,255,255,.25)' } : {}}>${l}</a>`; })}
       <i class='w-px h-5 mx-1' style=${{ background: 'rgba(255,255,255,.18)' }}></i>
       <button aria-label=${on ? 'Mute sound' : 'Unmute sound'} onClick=${tog} class='w-9 h-9 rounded-full grid place-items-center text-zinc-300' style=${{ background: 'rgba(255,255,255,.07)', border: '1px solid rgba(255,255,255,.15)' }}><${Icon} d=${on ? VOL : MUTE} size=${16}/></button>
@@ -52,8 +52,8 @@ function Stars() {
     return () => { cancelAnimationFrame(raf); window.removeEventListener('resize', init); };
   }, []);
   return html`<${React.Fragment}>
-    <div class='fixed inset-0 pointer-events-none' style=${{ zIndex: -2, background: 'linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px) 0 0/48px 48px,radial-gradient(ellipse 60% 50% at 12% 25%,rgba(14,165,233,.16),transparent 70%),radial-gradient(ellipse 55% 45% at 90% 85%,rgba(124,58,237,.18),transparent 70%),radial-gradient(ellipse 40% 30% at 75% 8%,rgba(20,184,166,.10),transparent 70%),#04060f' }}></div>
-    <canvas ref=${c} class='fixed inset-0 pointer-events-none' style=${{ zIndex: -1 }}></canvas><//>`;
+    <div class='site-backdrop fixed inset-0 pointer-events-none' style=${{ zIndex: -2 }}></div>
+    <canvas ref=${c} class='site-stars fixed inset-0 pointer-events-none' style=${{ zIndex: -1 }}></canvas><//>`;
 }
 
 function Loader({ onDone }) {

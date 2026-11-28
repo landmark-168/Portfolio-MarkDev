@@ -6,6 +6,7 @@
 <title>Project Details — MarkDev.</title>
 <script src="https://cdn.tailwindcss.com/3.4.17"></script>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="js/site-controls.js"></script>
 <link rel="stylesheet" href="styles.css">
 <style>
   body{min-height:100vh;background:radial-gradient(ellipse at 80% 10%,rgba(139,92,246,.14),transparent 42%),var(--bg)}
@@ -47,7 +48,8 @@
   @media(max-width:760px){.project-page{padding:32px 18px}.project-detail{grid-template-columns:1fr;gap:32px;padding-top:48px}.project-art{min-height:240px}.project-gallery{min-height:240px}.project-gallery-top,.project-gallery-bottom{left:14px;right:14px}.project-gallery-top{top:13px}.project-gallery-bottom{bottom:12px}.project-gallery-note{font-size:9px}.project-gallery-button{width:32px;height:32px}.project-breadcrumb{gap:9px;font-size:12px}}
 </style>
 </head>
-<body>
+<body class="project-details-page">
+<div id="site-controls-root"></div>
 <div id="project-root"></div>
 <script src="js/projects-data.js"></script>
 <script src="js/project-details.js"></script>
