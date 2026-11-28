@@ -13,13 +13,13 @@ function Contact() {
     setFeedback({ type: "success", message: "Your email app should open with the message ready to send." });
     window.location.href = "mailto:korawitsutthitham1@gmail.com?subject=" + encodeURIComponent("Portfolio message from " + name) + "&body=" + encodeURIComponent(message + "\n\n" + name + " <" + email + ">");
   };
-  const GITHUB_USERNAME = "YOUR_GITHUB_USERNAME";
-  const soc = [["GitHub", "github.com/" + GITHUB_USERNAME, "https://github.com/" + GITHUB_USERNAME, GH], ["Email", "korawitsutthitham1@gmail.com", "mailto:korawitsutthitham1@gmail.com", MAIL], ["Phone", "093-386-4486", "tel:0933864486", "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"]];
+  const GITHUB_USERNAME = " ";
+  const soc = [["GitHub", "github.com" + GITHUB_USERNAME, "https://github.com/" + GITHUB_USERNAME, GH], ["Email", "korawitsutthitham1@gmail.com", "email:korawitsutthitham1@gmail.com", MAIL], ["Phone", "093-386-4486", "tel:0933864486", "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"]];
   return html`<section id="contact" class="max-w-6xl mx-auto px-5 py-24 border-t" style=${{ borderColor: "var(--line)" }}>
     <${Head} tag="GET IN TOUCH" title="Contact"/>
     <p class="mx-auto -mt-5 mb-10 max-w-xl text-center leading-relaxed text-zinc-400">Have a project in mind or just want to say hello? I’d love to hear from you.</p>
-    <div class="grid gap-5 md:grid-cols-[1.15fr_.85fr]">
-      <${FadeUp} className="h-full" delay=${0.1}><div class=${card + " contact-panel h-full"} style=${cs}>
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-[minmax(0,1.15fr)_minmax(0,.85fr)]">
+      <${FadeUp} className="h-full min-w-0" delay=${0.1}><div class=${card + " contact-panel h-full"} style=${cs}>
         <h3 class="mb-6 text-xl font-bold">Send me a message</h3>
         <form onSubmit=${send} class="space-y-4">
           <div class="grid gap-4 sm:grid-cols-2">
@@ -31,7 +31,7 @@ function Contact() {
           ${feedback && html`<p role="status" aria-live="polite" class=${"rounded-xl border px-4 py-3 text-sm " + (feedback.type === "error" ? "text-rose-400" : "text-cyan-300")} style=${{ borderColor: "var(--line)", background: "var(--surface-overlay)" }}>${feedback.message}</p>`}
         </form>
       </div><//>
-      <${FadeUp} className="h-full" delay=${0.2}><aside class=${card + " contact-panel h-full flex flex-col"} style=${cs}>
+      <${FadeUp} className="h-full min-w-0" delay=${0.2}><aside class=${card + " contact-panel h-full flex flex-col"} style=${cs}>
         <div>
           <div class="mono text-xs tracking-widest text-violet-300 uppercase">Contact details</div>
           <h3 class="mt-2 text-2xl font-bold">Let’s connect</h3>

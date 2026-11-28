@@ -59,8 +59,8 @@ function Hero() {
       transition=${{ duration: reduceMotion ? 0 : 0.6, ease: [0.22, 1, 0.36, 1] }}>
       <div class="grid-bg absolute inset-0"></div>
       <div class="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full blur-3xl opacity-25" style=${{ background: "var(--acc)" }}></div>
-      <div class="relative max-w-6xl mx-auto px-5 w-full grid md:grid-cols-2 gap-10 items-center">
-        <div class="order-2 md:order-1">
+      <div class="relative max-w-6xl mx-auto px-5 w-full grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+        <div class="order-2 md:order-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
             <span class="mono inline-flex items-center gap-2 text-xs px-3.5 py-1.5 rounded-full text-violet-200" style=${{ border: "1px solid rgba(139,92,246,.45)", background: "rgba(139,92,246,.1)" }}>
               <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>React • Web Developer | Web Application Developer
@@ -85,7 +85,7 @@ function Hero() {
             <span class="mono text-xs ml-2">korawitsutthitham1@gmail.com</span>
           </div>
         </div>
-        <div class="order-1 md:order-2"><${LanyardWrap}/></div>
+        <div class="order-1 md:order-2 min-w-0"><${LanyardWrap}/></div>
       </div>
     <//>`;
 }
