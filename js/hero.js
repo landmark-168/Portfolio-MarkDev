@@ -56,7 +56,7 @@ function Hero() {
       <div class="grid-bg absolute inset-0"></div>
       <div class="absolute -top-32 -left-32 w-[480px] h-[480px] rounded-full blur-3xl opacity-25" style=${{ background: "var(--acc)" }}></div>
       <div class="relative max-w-6xl mx-auto px-5 w-full grid md:grid-cols-2 gap-10 items-center">
-        <div>
+        <div class="order-2 md:order-1">
           <div class="fade flex flex-wrap items-center gap-2">
             <span class="mono inline-flex items-center gap-2 text-xs px-3.5 py-1.5 rounded-full text-violet-200" style=${{ border: "1px solid rgba(139,92,246,.45)", background: "rgba(139,92,246,.1)" }}>
               <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>React • Web Developer | Web Application Developer
@@ -81,7 +81,7 @@ function Hero() {
             <span class="mono text-xs ml-2">korawitsutthitham1@gmail.com</span>
           </div>
         </div>
-        <${LanyardWrap}/>
+        <div class="order-1 md:order-2"><${LanyardWrap}/></div>
       </div>
     </section>`;
 }
@@ -98,8 +98,8 @@ function Lanyard() {
   const box = useRef(null), badge = useRef(null), r1 = useRef(null), r2 = useRef(null), tp = useRef(null);
   const [photo, setPhoto] = useState(PHOTO);
   useEffect(() => {
-    const N = 14, S = window.innerWidth >= 768 ? 1.2 : 1.1, H = 200 * S;
-    const top = window.innerWidth >= 768 ? box.current.getBoundingClientRect().top + window.scrollY : 0;
+    const N = 14, S = window.innerWidth >= 768 ? 1.2 : 1.16, H = 200 * S;
+    const top = box.current.getBoundingClientRect().top + window.scrollY;
     const y0 = -top - 24, L = (90 - y0) / (N - 1);
     tp.current.setAttribute('startOffset', top + 34);
     let ax = box.current.clientWidth / 2, drag = null, px = 0, py = 0, raf;
