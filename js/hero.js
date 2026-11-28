@@ -41,10 +41,10 @@ function Tilt3D() {
           <div class="cube"><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="absolute -bottom-6 -left-8 sm:-left-12 p3d float2" style=${{ transform: "translateZ(110px)" }}>
-          <div class="mono text-xs px-4 py-2 rounded-xl" style=${{ background: "rgba(9,9,11,.85)", border: "1px solid rgba(139,92,246,.5)", boxShadow: "0 0 24px rgba(139,92,246,.35)" }}>${"<React />"}</div>
+          <div class="hero-float-badge mono text-xs px-4 py-2 rounded-xl" style=${{ background: "rgba(9,9,11,.85)", border: "1px solid rgba(139,92,246,.5)", boxShadow: "0 0 24px rgba(139,92,246,.35)" }}>${"<React />"}</div>
         </div>
         <div class="absolute top-24 -left-10 sm:-left-14 p3d float" style=${{ transform: "translateZ(90px)" }}>
-          <div class="mono text-xs px-3 py-1.5 rounded-lg text-cyan-300" style=${{ background: "rgba(9,9,11,.85)", border: "1px solid rgba(34,211,238,.4)" }}>Node.js</div>
+          <div class="hero-float-badge mono text-xs px-3 py-1.5 rounded-lg text-cyan-300" style=${{ background: "rgba(9,9,11,.85)", border: "1px solid rgba(34,211,238,.4)" }}>Node.js</div>
         </div>
       </div>
     </div>`;
@@ -147,7 +147,7 @@ function Lanyard() {
     </svg>
     <div ref=${badge} class='absolute top-0 left-0 select-none' style=${{ width: 220, transformOrigin: '110px 0', touchAction: 'none', cursor: 'grab', willChange: 'transform' }}>
       <div class='mx-auto w-11 h-5 rounded-b-md' style=${{ background: 'linear-gradient(#e4e4e7,#71717a)', boxShadow: '0 2px 6px rgba(0,0,0,.5)' }}></div>
-      <div class='relative overflow-hidden rounded-2xl p-4 -mt-1' style=${{ background: 'linear-gradient(160deg,#1e1b4b,#0b0b12 55%,#064e3b)', border: '1px solid rgba(255,255,255,.18)', boxShadow: '0 24px 60px rgba(0,0,0,.6),0 0 40px rgba(139,92,246,.35)' }}>
+      <div class='hero-id-card relative overflow-hidden rounded-2xl p-4 -mt-1' style=${{ background: 'linear-gradient(160deg,#1e1b4b,#0b0b12 55%,#064e3b)', border: '1px solid rgba(255,255,255,.18)', boxShadow: '0 24px 60px rgba(0,0,0,.6),0 0 40px rgba(139,92,246,.35)' }}>
         <div class='shine'></div>
         <div class='mx-auto w-12 h-1.5 rounded-full mb-3' style=${{ background: 'rgba(0,0,0,.6)', boxShadow: 'inset 0 1px 2px #000' }}></div>
         <div class='flex justify-between mono text-[10px] text-zinc-400'><span>SUT · DIGITAL TECH</span><span>2026</span></div>

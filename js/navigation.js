@@ -66,11 +66,11 @@ function Loader({ onDone }) {
     }, 90);
     return () => clearInterval(t);
   }, []);
-  return html`<div class='fixed inset-0 grid place-items-center' style=${{ zIndex: 100, background: '#050510', opacity: out ? 0 : 1, pointerEvents: out ? 'none' : 'auto', transition: 'opacity .7s ease' }}>
+  return html`<div class='fixed inset-0 grid place-items-center' style=${{ zIndex: 100, background: 'var(--bg)', opacity: out ? 0 : 1, pointerEvents: out ? 'none' : 'auto', transition: 'opacity .7s ease' }}>
     <div class='text-center w-64'>
       <div class='mono text-xs tracking-[.3em] text-zinc-500'>MARK.DEV</div>
       <div class='grad text-7xl font-bold mt-3 tabular-nums'>${n}%</div>
-      <div class='mt-5 h-1 rounded-full overflow-hidden' style=${{ background: 'rgba(255,255,255,.1)' }}><div class='h-full rounded-full' style=${{ width: n + '%', background: 'linear-gradient(90deg,var(--acc),var(--acc2))', transition: 'width .1s linear' }}></div></div>
+      <div class='mt-5 h-1 rounded-full overflow-hidden' style=${{ background: 'var(--line)' }}><div class='h-full rounded-full' style=${{ width: n + '%', background: 'linear-gradient(90deg,var(--acc),var(--acc2))', transition: 'width .1s linear' }}></div></div>
       <div class='mono text-[11px] text-zinc-500 mt-3'>Loading experience…</div>
     </div></div>`;
 }

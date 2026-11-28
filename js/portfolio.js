@@ -34,15 +34,15 @@ function Portfolio() {
     </div>
     <div key=${tab} class="fade">
     ${tab === "Projects" && html`<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">${PROJECTS.map(p => html`<article key=${p.id} class="rounded-3xl border overflow-hidden flex flex-col" style=${cs}>
-      <div class=${"relative h-48 overflow-hidden bg-gradient-to-br p-5 " + p.g}>
-        <div class="relative z-10 h-full rounded-xl p-4 flex flex-col justify-between" style=${{ background: "rgba(9,9,11,.62)", border: "1px solid var(--line)" }}>
+      <div class=${"project-card-preview relative h-48 overflow-hidden bg-gradient-to-br p-5 " + p.g}>
+        <div class="project-preview-panel relative z-10 h-full rounded-xl p-4 flex flex-col justify-between" style=${{ background: "var(--surface-overlay)", border: "1px solid var(--line)" }}>
           <div class="mono text-[10px] tracking-[.2em] text-zinc-400">PROJECT PREVIEW</div>
           <div><div class="grad text-4xl font-bold">${p.mark}</div><div class="mt-1 text-sm font-semibold text-zinc-200">${p.n}</div></div>
         </div>
         <div class="absolute -right-8 -top-10 w-40 h-40 rounded-full blur-3xl opacity-30 bg-white"></div>
       </div>
       <div class="p-6 flex flex-col flex-1"><h3 class="text-xl font-bold">${p.n}</h3><p class="mt-2 text-sm text-zinc-400 leading-relaxed">${p.d}</p>
-        <div class="flex flex-wrap gap-2 mt-4">${p.t.map(t => html`<span key=${t} class="mono text-[11px] px-2.5 py-1 rounded-full text-violet-200" style=${{ background: "rgba(139,92,246,.12)", border: "1px solid rgba(139,92,246,.3)" }}>${t}</span>`)}</div>
+        <div class="flex flex-wrap gap-2 mt-4">${p.t.map(t => html`<span key=${t} class="project-tech-tag mono text-[11px] px-2.5 py-1 rounded-full text-violet-200" style=${{ background: "var(--tag-bg)", border: "1px solid var(--tag-line)" }}>${t}</span>`)}</div>
         <div class="flex flex-wrap gap-2 mt-auto pt-6">
           <a href=${"project-details.html?id=" + encodeURIComponent(p.id)} class="glow-btn rounded-full px-5 py-2 text-sm font-semibold text-white">Details <span aria-hidden="true">→</span></a>
           ${p.github ? html`<a href=${p.github} target="_blank" rel="noopener noreferrer" class="ghost-btn rounded-full px-5 py-2 text-sm font-semibold">GitHub ↗</a>` : html`<span class="rounded-full px-5 py-2 text-sm text-zinc-500" aria-label="GitHub repository link not available">GitHub link unavailable</span>`}</div></div></article>`)}</div>`}

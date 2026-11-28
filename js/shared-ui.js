@@ -18,12 +18,12 @@ function Glow() {
     return () => { window.removeEventListener("mousemove", m); window.removeEventListener("scroll", s); };
   }, []);
   return html`<${React.Fragment}>
-    <div ref=${g} class="fixed top-0 left-0 rounded-full pointer-events-none" style=${{ width: 400, height: 400, zIndex: 0, background: "radial-gradient(circle,rgba(139,92,246,.14),transparent 65%)" }}></div>
+    <div ref=${g} class="fixed top-0 left-0 rounded-full pointer-events-none" style=${{ width: 400, height: 400, zIndex: 0, background: "radial-gradient(circle,var(--pointer-glow),transparent 65%)" }}></div>
     <div ref=${p} class="fixed top-0 left-0 h-[2px]" style=${{ width: 0, zIndex: 60, background: "linear-gradient(90deg,var(--acc),var(--acc2))" }}></div>
   <//>`;
 }
 
-const cs = { borderColor: "var(--line)", background: "rgba(255,255,255,.03)" };
+const cs = { borderColor: "var(--line)", background: "var(--surface)" };
 const card = "rounded-3xl border p-6 md:p-7";
 const Head = ({ tag, title }) => html`<div class="mb-10 text-center"><div class="mono text-xs tracking-widest text-violet-300 uppercase">${tag}</div><h2 class="grad mt-2 text-4xl md:text-5xl font-bold tracking-tight">${title}</h2></div>`;
 
