@@ -62,15 +62,15 @@ function Hero() {
       <div class="relative max-w-6xl mx-auto px-5 w-full grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
         <div class="order-2 md:order-1 min-w-0">
           <div class="flex flex-wrap items-center gap-2">
-            <span class="mono inline-flex items-center gap-2 text-xs px-3.5 py-1.5 rounded-full text-violet-200" style=${{ border: "1px solid rgba(139,92,246,.45)", background: "rgba(139,92,246,.1)" }}>
+            <span class="font-mono inline-flex items-center gap-2 text-xs px-3.5 py-1.5 rounded-full text-violet-200" style=${{ border: "1px solid rgba(139,92,246,.45)", background: "rgba(139,92,246,.1)" }}>
               <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>React • Web Developer | Web Application Developer
             </span>
-            <span class="mono inline-flex items-center gap-2 text-[11px] px-3 py-1.5 rounded-full text-emerald-200" style=${{ border: "1px solid rgba(52,211,153,.35)", background: "rgba(16,185,129,.08)" }}>
+            <span class="font-mono inline-flex items-center gap-2 text-[11px] px-3 py-1.5 rounded-full text-emerald-200" style=${{ border: "1px solid rgba(52,211,153,.35)", background: "rgba(16,185,129,.08)" }}>
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Available for Co-op Internship
             </span>
           </div>
-          <h1 class="grad mt-6 text-5xl sm:text-6xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight">Welcome to My Portfolio</h1>
-          <div class="mono mt-4 text-lg text-cyan-300">$ <${Typed}/></div>
+          <h1 class="hero-title grad mt-6 text-5xl sm:text-6xl md:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.05] tracking-tight">Welcome to My Portfolio</h1>
+          <div class="font-mono mt-4 text-lg text-cyan-300">$ <${Typed}/></div>
           <p class="mt-6 max-w-lg text-zinc-400 text-lg leading-relaxed">
             I build interactive web experiences and turn ideas into real-world applications — from pixel-sharp interfaces to scalable back-ends that just work.
           </p>
@@ -147,7 +147,7 @@ function Lanyard() {
     <svg class='absolute inset-0 w-full h-full pointer-events-none' style=${{ overflow: 'visible', filter: 'drop-shadow(0 3px 5px rgba(0,0,0,.55))' }}>
       <path id='strap' ref=${r1} fill='none' stroke='#D4D4D8' stroke-width='19'/>
       <path ref=${r2} fill='none' stroke='rgba(0,0,0,.2)' stroke-width='1.2' stroke-dasharray='5 6' style=${{ transform: 'translateX(0)' }}/>
-      <text fill='#52525B' font-size='10' font-weight='700' letter-spacing='3' dy='3.5' style=${{ fontFamily: 'Space Grotesk,sans-serif' }}><textPath href='#strap' ref=${tp}>${'MARK.DEV   ·   KORAWIT S.   ·   '.repeat(8)}</textPath></text>
+      <text fill='#52525B' font-size='10' font-weight='700' letter-spacing='3' dy='3.5' style=${{ fontFamily: "'Plus Jakarta Sans',sans-serif" }}><textPath href='#strap' ref=${tp}>${'MARK.DEV   ·   KORAWIT S.   ·   '.repeat(8)}</textPath></text>
     </svg>
     <div ref=${badge} class='absolute top-0 left-0 select-none' style=${{ width: 220, transformOrigin: '110px 0', touchAction: 'none', cursor: 'grab', willChange: 'transform' }}>
       <div class='mx-auto w-11 h-5 rounded-b-md' style=${{ background: 'linear-gradient(#e4e4e7,#71717a)', boxShadow: '0 2px 6px rgba(0,0,0,.5)' }}></div>
@@ -158,9 +158,9 @@ function Lanyard() {
         <div class='mt-3 mx-auto rounded-xl overflow-hidden grid place-items-center' style=${{ width: 150, height: 170, background: 'linear-gradient(135deg,var(--acc),var(--acc2))' }}>
           ${photo ? html`<img src=${photo} alt='Mark' draggable='false' style=${{ width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' }}/>` : html`<span class='text-6xl font-bold'>M</span>`}
         </div>
-        <div class='mt-3 text-center'><div class='font-bold tracking-wide'>KORAWIT S.</div><div class='mono text-[11px] text-cyan-300'>Web Developer | Web Application Developer</div></div>
+        <div class='mt-3 text-center'><div class='font-bold tracking-wide'>KORAWIT S.</div><div class='font-sans text-[11px] leading-snug text-cyan-300'>Web Developer / Web Application Developer</div></div>
         <div class='mt-3 flex gap-[3px] h-7 justify-center opacity-70'>${[3, 1, 2, 1, 3, 2, 1, 3, 1, 2, 3, 1, 2, 1, 3, 2, 1, 2].map((w, i) => html`<i key=${i} class='bg-white' style=${{ width: w, height: '100%' }}></i>`)}</div>
-        <div class='mono text-[9px] text-zinc-500 text-center mt-1'>MARK-DEV-2026</div>
+        <div class='font-mono text-[9px] text-zinc-500 text-center mt-1'>MARK-DEV-2026</div>
       </div>
     </div>
     <div class='absolute bottom-0 inset-x-0 flex items-center justify-between gap-3 mono text-[11px] text-zinc-500'>

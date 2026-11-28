@@ -45,7 +45,7 @@ function Portfolio() {
         <div class="absolute -right-8 -top-10 w-40 h-40 rounded-full blur-3xl opacity-30 bg-white"></div>
       </div>
       <div class="p-6 flex flex-col flex-1"><h3 class="text-xl font-bold">${p.n}</h3><p class="mt-2 text-sm text-zinc-400 leading-relaxed">${p.d}</p>
-        <div class="flex flex-wrap gap-2 mt-4">${p.t.map(t => html`<span key=${t} class="project-tech-tag mono text-[11px] px-2.5 py-1 rounded-full text-violet-200" style=${{ background: "var(--tag-bg)", border: "1px solid var(--tag-line)" }}>${t}</span>`)}</div>
+        <div class="flex flex-wrap gap-2 mt-4">${p.t.map(t => html`<span key=${t} class="project-tech-tag font-mono text-[11px] px-2.5 py-1 rounded-full text-violet-200" style=${{ background: "var(--tag-bg)", border: "1px solid var(--tag-line)" }}>${t}</span>`)}</div>
         <div class="flex flex-wrap gap-2 mt-auto pt-6">
           <a href=${"project-details.html?id=" + encodeURIComponent(p.id)} class="glow-btn rounded-full px-5 py-2 text-sm font-semibold text-white">Details <span aria-hidden="true">→</span></a>
           ${p.github ? html`<a href=${p.github} target="_blank" rel="noopener noreferrer" class="ghost-btn rounded-full px-5 py-2 text-sm font-semibold">GitHub ↗</a>` : html`<span class="rounded-full px-5 py-2 text-sm text-zinc-500" aria-label="GitHub repository link not available">GitHub link unavailable</span>`}</div></div></article><//>`)}</div>`}

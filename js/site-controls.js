@@ -117,7 +117,7 @@ const SiteUI = (() => {
     "Pause slideshow": "หยุดสไลด์",
     "Loading experience…": "กำลังโหลดประสบการณ์…",
     "Mark Developer": "นักพัฒนา Mark",
-    "Web Developer / Web Application Developer": "นักพัฒนาเว็บ / นักพัฒนาเว็บแอปพลิเคชัน",
+    "Web Developer / Web Application Developer": "นักพัฒนาเว็บและแอปพลิเคชัน",
     "PROJECT DETAILS": "รายละเอียดโปรเจกต์",
     "WORKSPACE": "พื้นที่ทำงาน",
     "YOUR WORKSPACE": "พื้นที่ทำงานของคุณ",
