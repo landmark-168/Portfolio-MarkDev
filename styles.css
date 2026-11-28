@@ -28,6 +28,9 @@
   .tab{transition:.25s}.tab.on{background:linear-gradient(135deg,var(--acc),#6366F1);box-shadow:0 0 22px rgba(139,92,246,.5);color:#fff}
   input,textarea{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;color:var(--fg);font:inherit;outline:none;transition:.2s}
   input:focus,textarea:focus{border-color:var(--acc)}
+  .contact-panel{min-width:0;box-shadow:0 20px 70px rgba(0,0,0,.18)}
+  .contact-panel input,.contact-panel textarea{background:rgba(255,255,255,.035)}
+  .contact-panel textarea{resize:vertical;min-height:148px}
   .rv{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
   .mq{animation:mq 30s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
   .shine{position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 45%,transparent 60%);transform:translateX(-100%);animation:sh 4.5s ease-in-out infinite}
