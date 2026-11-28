@@ -1,7 +1,7 @@
 function Navbar() {
   const links = ['Home', 'About', 'Portfolio', 'Contact'];
   const [act, setAct] = useState('home'), [on, setOn] = useState(true), [menuOpen, setMenuOpen] = useState(false);
-  const menuRef = useRef(null), menuButtonRef = useRef(null), controlsSlotRef = useRef(null);
+  const menuRef = useRef(null), menuPanelRef = useRef(null), menuButtonRef = useRef(null), controlsSlotRef = useRef(null);
   useEffect(() => {
     const f = () => { let c = 'home'; links.forEach(l => { const e = document.getElementById(l.toLowerCase()); if (e && e.getBoundingClientRect().top < window.innerHeight * 0.45) c = l.toLowerCase(); }); setAct(c); };
     window.addEventListener('scroll', f); f(); return () => window.removeEventListener('scroll', f);
@@ -31,7 +31,7 @@ function Navbar() {
       }
     };
     const onPointerDown = event => {
-      if (!menuRef.current?.contains(event.target)) setMenuOpen(false);
+      if (!menuRef.current?.contains(event.target) && !menuPanelRef.current?.contains(event.target)) setMenuOpen(false);
     };
     const closeOnDesktop = () => {
       if (window.innerWidth > 760) setMenuOpen(false);
@@ -63,18 +63,20 @@ function Navbar() {
     </nav>
     <div ref=${menuRef} class='mobile-nav-shell'>
       <button ref=${menuButtonRef} type='button' class='mobile-menu-toggle' aria-label=${menuLabel} aria-expanded=${menuOpen} aria-controls='mobile-menu-panel' onClick=${() => setMenuOpen(!menuOpen)}>
-        <svg viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'>
-          <path d=${menuOpen ? 'M6 6l12 12M18 6L6 18' : 'M4 6h16M4 12h16M4 18h16'}></path>
+        <svg class='mobile-menu-icon' viewBox='0 0 24 24' width='22' height='22' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' aria-hidden='true'>
+          <path class='menu-line-top' d='M4 6h16'></path>
+          <path class='menu-line-middle' d='M4 12h16'></path>
+          <path class='menu-line-bottom' d='M4 18h16'></path>
         </svg>
       </button>
-      <div id='mobile-menu-panel' class=${'mobile-menu-panel' + (menuOpen ? ' is-open' : '')}>
-        <nav class='mobile-menu-links' aria-label=${SiteUI.t('Mobile navigation')}>
-          ${links.map(l => { const id = l.toLowerCase(), a = act === id; return html`<a key=${l} href=${'#' + id} class=${'mobile-menu-link' + (a ? ' is-active' : '')} onClick=${() => setMenuOpen(false)}>${l}</a>`; })}
-        </nav>
-        <div class='mobile-menu-settings'>
-          <div ref=${controlsSlotRef} class='mobile-menu-controls-slot'></div>
-          <button type='button' aria-label=${on ? 'Mute sound' : 'Unmute sound'} onClick=${tog} class='mobile-menu-sound'><${Icon} d=${on ? VOL : MUTE} size=${16}/></button>
-        </div>
+    </div>
+    <div ref=${menuPanelRef} id='mobile-menu-panel' class=${'mobile-menu-panel' + (menuOpen ? ' is-open' : '')}>
+      <nav class='mobile-menu-links' aria-label=${SiteUI.t('Mobile navigation')}>
+        ${links.map(l => { const id = l.toLowerCase(), a = act === id; return html`<a key=${l} href=${'#' + id} class=${'mobile-menu-link' + (a ? ' is-active' : '')} onClick=${() => setMenuOpen(false)}>${l}</a>`; })}
+      </nav>
+      <div class='mobile-menu-settings'>
+        <div ref=${controlsSlotRef} class='mobile-menu-controls-slot'></div>
+        <button type='button' aria-label=${on ? 'Mute sound' : 'Unmute sound'} onClick=${tog} class='mobile-menu-sound'><${Icon} d=${on ? VOL : MUTE} size=${16}/></button>
       </div>
     </div><//>`;
 }
