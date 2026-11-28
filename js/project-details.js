@@ -233,7 +233,7 @@ if (!project) {
   document.title = `${project.n} — Project Details`;
   projectRoot.innerHTML = `<main class="project-page">
     <nav class="project-breadcrumb" aria-label="Breadcrumb">
-      <a href="index.html#portfolio" class="ghost-btn rounded-full px-4 py-2 text-sm text-zinc-200">← Back</a>
+      <a href="index.html#home" class="ghost-btn rounded-full px-4 py-2 text-sm text-zinc-200">← Back</a>
       <a href="index.html#portfolio" class="hover:text-white">Projects</a>
       <span aria-hidden="true">›</span>
       <span class="text-zinc-200">${name}</span>

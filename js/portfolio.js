@@ -13,16 +13,19 @@ function TechIcon({ n, c, s = 18 }) {
 }
 
 const TABS = [['Projects', 'M16 18l6-6-6-6M8 6l-6 6 6 6'], ['Certificates', 'M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.2 13.9 7 23l5-3 5 3-1.2-9.1'], ['Achievements', 'M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.7V17c0 .6-.5 1-1.1 1.2C7.8 18.7 7 20.2 7 22M14 14.7V17c0 .6.5 1 1.1 1.2 1.1.5 1.9 2 1.9 3.8M18 2H6v7a6 6 0 0 0 12 0V2z'], ['Tech Stack', 'm12 2 10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5']];
-const CERTS = ['Digitech Hack the Research 2026', 'Next-Gen Project Leader 2025', 'Add your certificate'];
-function Cert({ name }) {
-  const [src, setSrc] = useState(null);
+const CERTS = [
+  { name: 'Digitech Hack the Research 2026', image: '' },
+  { name: 'Next-Gen Project Leader 2025', image: '' }
+];
+function Cert({ name, image }) {
+  const [src, setSrc] = useState(image);
   const pick = e => { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = () => setSrc(r.result); r.readAsDataURL(f); };
-  return html`<label class='block rounded-3xl border overflow-hidden cursor-pointer transition hover:-translate-y-1' style=${cs}>
+  return html`<label class='flex h-full flex-col rounded-3xl border overflow-hidden cursor-pointer transition hover:-translate-y-1' style=${cs}>
     <div class='aspect-[4/3] grid place-items-center overflow-hidden' style=${{ background: 'rgba(255,255,255,.04)' }}>
-      ${src ? html`<img src=${src} alt=${name} style=${{ width: '100%', height: '100%', objectFit: 'cover' }}/>` : html`<span class='mono text-xs text-zinc-500 text-center px-4'>Click to add certificate image</span>`}
+      ${src ? html`<img src=${src} alt=${name + ' certificate'} loading='lazy' style=${{ width: '100%', height: '100%', objectFit: 'cover' }}/>` : html`<span class='mono text-xs text-zinc-500 text-center px-4'>Click to add certificate image</span>`}
     </div>
-    <div class='p-4 text-sm font-semibold'>${name}</div>
-    <input type='file' accept='image/*' class='hidden' onChange=${pick}/></label>`;
+    <div class='mt-auto p-4 text-sm font-semibold'>${name}</div>
+    <input type='file' accept='image/*' class='hidden' aria-label=${'Add image for ' + name} onChange=${pick}/></label>`;
 }
 
 function Portfolio() {
@@ -32,8 +35,8 @@ function Portfolio() {
     <div class="flex w-fit max-w-full mx-auto overflow-x-auto p-1.5 rounded-full border mb-10 gap-1" style=${cs}>
       ${TABS.map(([x, ic]) => html`<button key=${x} onClick=${() => setTab(x)} class=${"tab inline-flex items-center gap-2 rounded-full px-3 sm:px-5 py-2 text-[13px] sm:text-sm font-semibold whitespace-nowrap shrink-0 " + (tab === x ? "on" : "text-zinc-400 hover:text-white")}><${Icon} d=${ic} size=${15}/>${x}</button>`)}
     </div>
-    <div key=${tab} class="fade">
-    ${tab === "Projects" && html`<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">${PROJECTS.map(p => html`<article key=${p.id} class="rounded-3xl border overflow-hidden flex flex-col" style=${cs}>
+    <div key=${tab}>
+    ${tab === "Projects" && html`<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">${PROJECTS.map((p, index) => html`<${FadeUp} key=${p.id} className="h-full" delay=${((index % 3) + 1) / 10}><article class="h-full rounded-3xl border overflow-hidden flex flex-col" style=${cs}>
       <div class=${"project-card-preview relative h-48 overflow-hidden bg-gradient-to-br p-5 " + p.g}>
         <div class="project-preview-panel relative z-10 h-full rounded-xl p-4 flex flex-col justify-between" style=${{ background: "var(--surface-overlay)", border: "1px solid var(--line)" }}>
           <div class="mono text-[10px] tracking-[.2em] text-zinc-400">PROJECT PREVIEW</div>
@@ -45,10 +48,10 @@ function Portfolio() {
         <div class="flex flex-wrap gap-2 mt-4">${p.t.map(t => html`<span key=${t} class="project-tech-tag mono text-[11px] px-2.5 py-1 rounded-full text-violet-200" style=${{ background: "var(--tag-bg)", border: "1px solid var(--tag-line)" }}>${t}</span>`)}</div>
         <div class="flex flex-wrap gap-2 mt-auto pt-6">
           <a href=${"project-details.html?id=" + encodeURIComponent(p.id)} class="glow-btn rounded-full px-5 py-2 text-sm font-semibold text-white">Details <span aria-hidden="true">→</span></a>
-          ${p.github ? html`<a href=${p.github} target="_blank" rel="noopener noreferrer" class="ghost-btn rounded-full px-5 py-2 text-sm font-semibold">GitHub ↗</a>` : html`<span class="rounded-full px-5 py-2 text-sm text-zinc-500" aria-label="GitHub repository link not available">GitHub link unavailable</span>`}</div></div></article>`)}</div>`}
-    ${tab === "Achievements" && html`<div class="grid md:grid-cols-2 gap-5">${AWARDS.map(([a, y, b, d]) => html`<div key=${a} class=${card} style=${cs}><div class="flex justify-between items-start"><div class="text-3xl">🏆</div><span class="mono text-xs text-zinc-400">${y}</span></div><h3 class="mt-4 text-xl font-bold">${a}</h3><div class="mt-1 text-sm text-cyan-300">${b}</div><p class="mt-3 text-sm text-zinc-400">${d}</p></div>`)}</div>`}
-    ${tab === "Certificates" && html`<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">${CERTS.map(c => html`<${Cert} key=${c} name=${c}/>`)}</div>`}
-    ${tab === "Tech Stack" && html`<div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 sm:gap-4">${STACK.flatMap(([g, items, c]) => items.map(i => [i, c])).map(([i, c]) => html`<div key=${i} class="rounded-2xl border flex flex-col items-center justify-center gap-3 py-6 transition hover:-translate-y-1" style=${cs}><${TechIcon} n=${i} c=${c} s=${34}/><span class="text-xs sm:text-sm font-semibold text-zinc-200 text-center px-1">${i}</span></div>`)}</div>`}
+          ${p.github ? html`<a href=${p.github} target="_blank" rel="noopener noreferrer" class="ghost-btn rounded-full px-5 py-2 text-sm font-semibold">GitHub ↗</a>` : html`<span class="rounded-full px-5 py-2 text-sm text-zinc-500" aria-label="GitHub repository link not available">GitHub link unavailable</span>`}</div></div></article><//>`)}</div>`}
+    ${tab === "Achievements" && html`<div class="grid md:grid-cols-2 gap-5">${AWARDS.map(([a, y, b, d], index) => html`<${FadeUp} key=${a} className="h-full" delay=${((index % 3) + 1) / 10}><div class=${card + " h-full"} style=${cs}><div class="flex justify-between items-start"><div class="text-3xl">🏆</div><span class="mono text-xs text-zinc-400">${y}</span></div><h3 class="mt-4 text-xl font-bold">${a}</h3><div class="mt-1 text-sm text-cyan-300">${b}</div><p class="mt-3 text-sm text-zinc-400">${d}</p></div><//>`)}</div>`}
+    ${tab === "Certificates" && html`<div class="mx-auto grid max-w-3xl sm:grid-cols-2 gap-5">${CERTS.map((c, index) => html`<${FadeUp} key=${c.name} className="h-full" delay=${((index % 3) + 1) / 10}><${Cert} name=${c.name} image=${c.image}/><//>` )}</div>`}
+    ${tab === "Tech Stack" && html`<div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 sm:gap-4">${STACK.flatMap(([g, items, c]) => items.map(i => [i, c])).map(([i, c], index) => html`<${FadeUp} key=${i} className="h-full" delay=${((index % 3) + 1) / 10}><div class="h-full rounded-2xl border flex flex-col items-center justify-center gap-3 py-6 transition hover:-translate-y-1" style=${cs}><${TechIcon} n=${i} c=${c} s=${34}/><span class="text-xs sm:text-sm font-semibold text-zinc-200 text-center px-1">${i}</span></div><//>`)}</div>`}
     </div>
   </section>`;
 }

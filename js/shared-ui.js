@@ -3,10 +3,15 @@ function Marquee() {
   return html`<div class="border-y overflow-hidden py-5" style=${{ borderColor: "var(--line)" }}><div class="mq flex w-max mono text-sm text-zinc-500">${[...t, ...t].map((x, i) => html`<span key=${i} class="flex items-center gap-12 pr-12 whitespace-nowrap">${x}<i class="w-1.5 h-1.5 rounded-full" style=${{ background: "var(--acc)" }}></i></span>`)}</div></div>`;
 }
 
-function Reveal({ children }) {
-  const r = useRef(null); const [on, setOn] = useState(false);
-  useEffect(() => { const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setOn(true); o.disconnect(); } }, { threshold: 0.06 }); o.observe(r.current); return () => o.disconnect(); }, []);
-  return html`<div ref=${r} class=${"rv " + (on ? "in" : "")}>${children}</div>`;
+function FadeUp({ children, delay = 0, className }) {
+  const reduceMotion = useReducedMotion();
+  return html`<${motion.div}
+    className=${className}
+    initial=${reduceMotion ? false : { opacity: 0, y: 32 }}
+    whileInView=${{ opacity: 1, y: 0 }}
+    viewport=${{ once: false, amount: 0.15 }}
+    transition=${{ duration: reduceMotion ? 0 : 0.6, ease: [0.22, 1, 0.36, 1], delay: reduceMotion ? 0 : delay }}
+  >${children}<//>`;
 }
 
 function Glow() {

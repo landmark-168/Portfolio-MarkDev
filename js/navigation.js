@@ -134,20 +134,54 @@ function Stars() {
 function Loader({ onDone }) {
   const [n, setN] = useState(0), [out, setOut] = useState(false);
   useEffect(() => {
-    document.body.style.overflow = 'hidden'; let v = 0;
-    const t = setInterval(() => {
-      v = Math.min(100, v + Math.random() * 7 + 2); setN(Math.floor(v));
-      if (v >= 100) { clearInterval(t); setTimeout(() => { setOut(true); document.body.style.overflow = ''; onDone(); }, 350); }
-    }, 90);
-    return () => clearInterval(t);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const startedAt = performance.now(), duration = 2200;
+    let frame, exitTimer;
+    const updateProgress = now => {
+      const progress = Math.min(1, (now - startedAt) / duration);
+      setN(Math.floor(progress * 100));
+      if (progress < 1) frame = requestAnimationFrame(updateProgress);
+      else {
+        setN(100);
+        exitTimer = window.setTimeout(() => {
+          document.body.style.overflow = previousOverflow;
+          setOut(true);
+          onDone();
+        }, 300);
+      }
+    };
+    frame = requestAnimationFrame(updateProgress);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.clearTimeout(exitTimer);
+      document.body.style.overflow = previousOverflow;
+    };
   }, []);
-  return html`<div class='fixed inset-0 grid place-items-center' style=${{ zIndex: 100, background: 'var(--bg)', opacity: out ? 0 : 1, pointerEvents: out ? 'none' : 'auto', transition: 'opacity .7s ease' }}>
-    <div class='text-center w-64'>
-      <div class='mono text-xs tracking-[.3em] text-zinc-500'>MARK.DEV</div>
-      <div class='grad text-7xl font-bold mt-3 tabular-nums'>${n}%</div>
-      <div class='mt-5 h-1 rounded-full overflow-hidden' style=${{ background: 'var(--line)' }}><div class='h-full rounded-full' style=${{ width: n + '%', background: 'linear-gradient(90deg,var(--acc),var(--acc2))', transition: 'width .1s linear' }}></div></div>
-      <div class='mono text-[11px] text-zinc-500 mt-3'>Loading experience…</div>
-    </div></div>`;
+  const icons = [
+    'M18 16l4-4-4-4M6 8l-4 4 4 4M14.5 4l-5 16',
+    'M20 21a8 8 0 0 0-16 0M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8',
+    'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10'
+  ];
+  return html`<div class=${'preloader-overlay fixed inset-0 z-[100]' + (out ? ' is-exiting' : '')} aria-label='Loading experience'>
+    <div class='preloader-content flex flex-col items-center text-center'>
+      <div class='preloader-icons flex items-center justify-center gap-3'>
+        ${icons.map((icon, index) => html`<span key=${index} class='preloader-icon grid place-items-center w-11 h-11 rounded-full bg-zinc-900/90 border border-zinc-800 shadow-[0_0_15px_rgba(99,102,241,0.2)] text-white' style=${{ animationDelay: index * 0.08 + 's' }}><${Icon} d=${icon} size=${19}/></span>`)}
+      </div>
+      <div class='preloader-eyebrow mono text-xs tracking-[0.25em] uppercase'>MARK.DEV</div>
+      <h1 class='preloader-title mt-3 text-4xl sm:text-5xl font-bold tracking-tight leading-tight'>
+        <span class='preloader-title-line preloader-title-first'>Welcome to My</span>
+        <span class='preloader-title-line preloader-title-gradient'>Portfolio</span>
+      </h1>
+      <div class='preloader-progress mt-8 w-64 sm:w-80'>
+        <div class='preloader-percent text-3xl font-bold tabular-nums'>${n}%</div>
+        <div class='preloader-track mt-3 h-1.5 w-full rounded-full bg-zinc-800/80 overflow-hidden'>
+          <div class='preloader-fill h-full rounded-full bg-gradient-to-r from-indigo-500 via-purple-500 to-cyan-400' style=${{ width: n + '%' }}></div>
+        </div>
+        <div class='preloader-status mono text-xs mt-2'>Loading experience...</div>
+      </div>
+    </div>
+  </div>`;
 }
 
 function NavbarOld() {

@@ -7,8 +7,8 @@ function App() {
 
 function AppOld() {
   return html`<${React.Fragment}>
-    <${Glow}/><${Navbar}/><main><${Hero}/><${Marquee}/>
-      <${Reveal}><${About}/><//><${Reveal}><${Portfolio}/><//><${Reveal}><${Contact}/><//>
-    </main><${Footer}/><//>`;
+    <${Glow}/><${Navbar}/><main><${Hero}/><${FadeUp}><${Marquee}/><//>
+      <${FadeUp}><${About}/><//><${FadeUp}><${Portfolio}/><//><${FadeUp}><${Contact}/><//>
+    </main><${FadeUp}><${Footer}/><//><//>`;
 }
 ReactDOM.createRoot(document.getElementById("root")).render(html`<${App}/>`);
