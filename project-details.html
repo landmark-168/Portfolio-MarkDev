@@ -25,11 +25,14 @@
   .project-tag{border:1px solid rgba(139,92,246,.3);background:rgba(139,92,246,.12);color:#ddd6fe}
   .project-gallery{min-height:360px;aspect-ratio:3/2;padding:0;background:#0b111e}
   .project-gallery:after{display:none}
+  .project-gallery.project-gallery-real{aspect-ratio:1.9/1;min-height:0;background:#f8fafc}
   .project-gallery-slides,.project-gallery-slide,.project-gallery-shade{position:absolute;inset:0}
   .project-gallery-slides{overflow:hidden}
   .project-gallery-slide{opacity:0;transition:opacity .65s ease}
   .project-gallery-slide.is-active{opacity:1}
   .project-gallery-slide img{display:block;width:100%;height:100%;object-fit:cover}
+  .project-gallery-real-slide img{object-fit:contain;background:#f8fafc}
+  .project-gallery-real .project-gallery-shade{background:linear-gradient(180deg,rgba(5,8,15,.16),transparent 18%,rgba(5,8,15,.68) 68%,rgba(5,8,15,.92))}
   .project-gallery-slide.image-error:after{content:"Preview unavailable";position:absolute;inset:0;display:grid;place-items:center;color:#cbd5e1}
   .project-gallery-shade{pointer-events:none;background:linear-gradient(180deg,rgba(5,8,15,.58),transparent 24%,transparent 58%,rgba(5,8,15,.88))}
   .project-gallery-top,.project-gallery-bottom{position:absolute;z-index:2;left:20px;right:20px}
@@ -47,8 +50,10 @@
   .project-gallery-button{display:grid;place-items:center;width:34px;height:34px;border:1px solid rgba(255,255,255,.22);border-radius:50%;background:rgba(9,12,20,.56);color:#fff;font-size:18px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s}
   .project-gallery-button:hover,.project-gallery-button:focus-visible{border-color:var(--project-accent);background:rgba(9,12,20,.9)}
   .project-gallery-button:focus-visible,.project-gallery-dot:focus-visible{outline:2px solid var(--project-accent);outline-offset:3px}
+  .project-art{min-width:0}
   @media(prefers-reduced-motion:reduce){.project-gallery-slide,.project-gallery-dot{transition:none}}
   @media(max-width:760px){.project-page{padding:32px 18px}.project-detail{grid-template-columns:1fr;gap:32px;padding-top:48px}.project-art{min-height:240px}.project-gallery{min-height:240px}.project-gallery-top,.project-gallery-bottom{left:14px;right:14px}.project-gallery-top{top:13px}.project-gallery-bottom{bottom:12px}.project-gallery-note{font-size:9px}.project-gallery-button{width:32px;height:32px}.project-breadcrumb{gap:9px;font-size:12px}}
+  @media(max-width:760px){.project-gallery.project-gallery-real{aspect-ratio:auto;height:220px;min-height:220px}}
 </style>
 </head>
 <body class="project-details-page">

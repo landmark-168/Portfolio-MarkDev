@@ -11,19 +11,41 @@ const escapeProjectHtml = value => String(value).replace(/[&<>"']/g, char => ({
 
 const projectPreviews = {
   smartpos: [
-    { title: "Store Dashboard", metrics: [["Today's Sales", "฿24,850", "+12.8%"], ["Orders", "128", "+8 today"], ["Active tables", "18 / 24", "6 available"]], chart: "Sales performance", bars: [42, 58, 48, 76, 62, 88, 70, 96], panel: "Recent orders", rows: [["#2381", "Dine-in", "Preparing"], ["#2380", "Takeaway", "Ready"], ["#2379", "Delivery", "New"], ["#2378", "Dine-in", "Served"]] },
-    { title: "Point of Sale", metrics: [["Open orders", "18", "+4 new"], ["Avg. order", "฿485", "This shift"], ["Ready to pay", "06", "2 waiting"]], chart: "Popular menu items", bars: [82, 60, 92, 48, 72, 55, 88, 68], panel: "Current order", rows: [["Pad Thai", "฿120", "× 2"], ["Thai milk tea", "฿65", "× 2"], ["Spring rolls", "฿90", "× 1"], ["Subtotal", "฿460", "THB"]] },
-    { title: "Kitchen Display", metrics: [["Waiting", "08", "2 urgent"], ["Preparing", "12", "4 due soon"], ["Ready", "05", "2 min avg."]], chart: "Orders by status", bars: [35, 54, 72, 45, 86, 64, 78, 92], panel: "Kitchen queue", rows: [["#2381 · Table 08", "Mains", "08 min"], ["#2380 · Takeaway", "Drinks", "05 min"], ["#2379 · Table 12", "Mains", "03 min"], ["#2378 · Delivery", "Packed", "Ready"]] }
+    { title: "Landing Page", description: "Introduce SmartPOS features and guide restaurants to get started.", image: "assets/smartpos-landing-page.png" },
+    { title: "Super Admin Dashboard", description: "Manage stores, users, and platform activity from one dashboard.", image: "assets/smartpos-super-admin-dashboard.png" },
+    { title: "Store Owner Dashboard", description: "Review sales, orders, stock, and store performance at a glance.", image: "assets/smartpos-store-owner-dashboard.png" },
+    { title: "POS Table Layout", description: "View table status and manage dine-in orders from the POS.", image: "assets/smartpos-pos-tables.png" },
+    { title: "Kitchen Display System (KDS)", description: "Track incoming kitchen orders by status and preparation progress.", image: "assets/smartpos-kitchen-display.png" },
+    { title: "Customer QR Ordering", description: "Let customers scan a table QR code, choose dishes, and place orders.", image: "assets/smartpos-customer-qr-ordering.png" },
+    { title: "Delivery & Maps Integration", description: "Check delivery addresses, distance, and service area on the map.", image: "assets/smartpos-delivery-setup-map.png" },
+    { title: "Live Delivery Tracking", description: "Follow the delivery route and order progress from store to customer.", image: "assets/smartpos-delivery-route-tracking.png" }
   ],
   aimatchskills: [
-    { title: "Skills Overview", metrics: [["Profiles analyzed", "248", "+18 this week"], ["Top skill", "Design", "+12%"], ["Average match", "82%", "+6.4%"]], chart: "Skills across the cohort", bars: [58, 82, 68, 94, 72, 85, 55, 76], panel: "Top skill areas", rows: [["Problem solving", "92%", "Strong"], ["Communication", "87%", "Strong"], ["Digital literacy", "82%", "Growing"], ["Creativity", "78%", "Growing"]] },
-    { title: "Assessment Results", metrics: [["Digital skills", "86 / 100", "Excellent"], ["Creative skills", "78 / 100", "+9 points"], ["Soft skills", "91 / 100", "Excellent"]], chart: "Assessment progress", bars: [40, 62, 76, 68, 88, 73, 96, 84], panel: "Your strengths", rows: [["Critical thinking", "94%", "Top 5%"], ["Teamwork", "91%", "Top 10%"], ["Adaptability", "87%", "Top 15%"], ["Data literacy", "83%", "Top 20%"]] },
-    { title: "Talent Insights", metrics: [["Learner profiles", "1,284", "+24 today"], ["Skill pathways", "16", "4 new"], ["Completion rate", "76%", "+8.2%"]], chart: "Learning activity", bars: [48, 65, 53, 76, 68, 91, 82, 98], panel: "Recommended paths", rows: [["Data analytics", "12 skills", "Popular"], ["UX design", "9 skills", "Trending"], ["Web development", "14 skills", "New"], ["AI foundations", "8 skills", "In demand"]] }
+    { title: "AI-Ready Platform Landing Page", description: "Introduces skill-gap assessment and digital curriculum for AI-ready careers.", image: "assets/aimatchskills-home.png" },
+    { title: "AI-Ready Curriculum Modules", description: "Six modules cover AI literacy, prompt engineering, analytics, ethics, career skills, and projects.", image: "assets/aimatchskills-curriculum.png" },
+    { title: "Skill Assessment", description: "Answer career-specific questions to identify current skills and areas to improve.", image: "assets/aimatchskills-assessment.png" },
+    { title: "Learner Dashboard", description: "Review assessment results, skill-gap charts, and readiness scores in one place.", image: "assets/aimatchskills-dashboard.png" },
+    { title: "Career Recommendations", description: "Compare career matches and suggested courses based on your skill profile.", image: "assets/aimatchskills-career-recommendations.png" },
+    { title: "Personalized Learning Path", description: "Follow a six-step path from AI basics through hands-on projects.", image: "assets/aimatchskills-learning-path.png" },
+    { title: "Course Marketplace", description: "Browse courses and see which career tools are included with premium plans.", image: "assets/aimatchskills-course-marketplace.png" },
+    { title: "Tutor Marketplace", description: "Find tutors by expertise, hourly rate, and learner rating.", image: "assets/aimatchskills-tutor-marketplace.png" },
+    { title: "Job & Company Recommendations", description: "Explore roles that match your skills, with salary and requirements information.", image: "assets/aimatchskills-job-recommendations.png" },
+    { title: "Teacher Dashboard", description: "View learner readiness, in-demand skills, and skill-gap analytics.", image: "assets/aimatchskills-teacher-dashboard.png" },
+    { title: "Premium Membership", description: "Paid plans add AI-assisted resume analysis, mock interviews, and career-roadmap tools.", image: "assets/aimatchskills-premium-membership.png" },
+    { title: "AI Resume Analyzer", description: "Upload a resume for AI-generated role matches and suggestions for skills to strengthen.", image: "assets/aimatchskills-resume-analyzer.png" },
+    { title: "Course & Package Checkout", description: "Review selected courses and subscription details before the demo payment step.", image: "assets/aimatchskills-checkout.png" }
   ],
   healthyme: [
-    { title: "Wellness Dashboard", metrics: [["Daily energy", "1,840 kcal", "72% of goal"], ["Water", "5 / 8 glasses", "+1 today"], ["Active streak", "12 days", "Keep it up"]], chart: "Weekly activity", bars: [52, 72, 58, 88, 64, 96, 76, 82], panel: "Today's plan", rows: [["Breakfast", "420 kcal", "Completed"], ["Lunch", "610 kcal", "Completed"], ["Afternoon walk", "25 min", "Up next"], ["Water goal", "5 / 8", "In progress"]] },
-    { title: "Nutrition Planner", metrics: [["Calories today", "1,240 kcal", "3 meals logged"], ["Protein", "68 g", "82% of goal"], ["Vegetables", "4 servings", "+1 this week"]], chart: "Nutrition balance", bars: [62, 45, 78, 58, 88, 70, 94, 76], panel: "Recent meals", rows: [["Oatmeal bowl", "320 kcal", "Breakfast"], ["Chicken salad", "465 kcal", "Lunch"], ["Greek yogurt", "180 kcal", "Snack"], ["Daily total", "1,240 kcal", "On track"]] },
-    { title: "Exercise Programs", metrics: [["Weekly sessions", "4 workouts", "+1 this week"], ["Active time", "2.5 hours", "Great pace"], ["Next session", "Today", "Upper body"]], chart: "Workout consistency", bars: [38, 64, 52, 82, 58, 92, 72, 98], panel: "Suggested workouts", rows: [["Full body strength", "30 min", "Beginner"], ["Morning yoga", "20 min", "All levels"], ["Core essentials", "15 min", "Intermediate"], ["Recovery stretch", "12 min", "Recommended"]] }
+    { title: "Website Login", description: "Sign in or create an account to access HealthyMe wellness features.", image: "assets/healthyme-web-login.jpg" },
+    { title: "Website Home Page", description: "Explore calorie tracking, BMI tools, workouts, and health guidance.", image: "assets/healthyme-web-home.jpg" },
+    { title: "Healthy Food Catalog", description: "Search meals and review calories and serving sizes.", image: "assets/healthyme-web-food-catalog.jpg" },
+    { title: "Workout Programs", description: "Browse workout programs including cardio, strength, Pilates, and yoga.", image: "assets/healthyme-web-workout-programs.jpg" },
+    { title: "Website Contact Us", description: "Find contact details and send a message through the website.", image: "assets/healthyme-web-contact.jpg" },
+    { title: "Mobile App Login", description: "Sign in to access your personal health dashboard and tracking tools.", image: "assets/healthyme-app-login.jpg" },
+    { title: "Mobile App Dashboard", description: "View your progress and open food, activity, BMI, and trainer features.", image: "assets/healthyme-app-dashboard.jpg" },
+    { title: "Daily Activity & Reminders", description: "Review meal and exercise plans and set activity reminders.", image: "assets/healthyme-app-activity.jpg" },
+    { title: "Photo Body Tracking & Health Calculator", description: "Upload or capture photos and calculate BMI, WHtR, and WHR from body measurements.", image: "assets/healthyme-app-body-tracking.jpg" },
+    { title: "Trainer Marketplace", description: "Compare trainers by specialty, rating, and price.", image: "assets/healthyme-app-trainer-marketplace.jpg" }
   ]
 };
 
@@ -101,6 +123,7 @@ function setupProjectGallery(gallery, project, previews) {
   const slides = [...gallery.querySelectorAll(".project-gallery-slide")];
   const dots = [...gallery.querySelectorAll("[data-gallery-dot]")];
   const caption = gallery.querySelector("[data-gallery-caption]");
+  const description = gallery.querySelector("[data-gallery-description]");
   const count = gallery.querySelector("[data-gallery-count]");
   const toggle = gallery.querySelector("[data-gallery-toggle]");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -127,7 +150,8 @@ function setupProjectGallery(gallery, project, previews) {
       if (dotIndex === activeIndex) dot.setAttribute("aria-current", "true");
       else dot.removeAttribute("aria-current");
     });
-    caption.textContent = slides[activeIndex].dataset.title;
+    caption.textContent = SiteUI.t(slides[activeIndex].dataset.title);
+    description.textContent = SiteUI.t(slides[activeIndex].dataset.description || "Sample UI · replace with your screenshots anytime");
     count.textContent = `${String(activeIndex + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
   };
   const start = () => {
@@ -209,6 +233,7 @@ function setupProjectGallery(gallery, project, previews) {
     slides.forEach((slide, index) => {
       slide.querySelector("img").src = createPreviewImage(project, previews[index], index);
     });
+    goTo(activeIndex);
   });
 
   goTo(0);
@@ -230,6 +255,7 @@ if (!project) {
     ? `<a href="${escapeProjectHtml(project.github)}" target="_blank" rel="noopener noreferrer" class="glow-btn inline-flex rounded-full px-6 py-3 font-semibold text-white">Open GitHub Repository <span class="ml-2" aria-hidden="true">↗</span></a>`
     : `<span class="rounded-full border border-white/10 px-5 py-3 text-sm text-zinc-500" aria-label="GitHub repository link not available">GitHub repository link unavailable</span>`;
   const previews = projectPreviews[project.id] || [];
+  const hasRealScreenshots = previews.some(screen => screen.image);
   document.title = `${project.n} — Project Details`;
   projectRoot.innerHTML = `<main class="project-page">
     <nav class="project-breadcrumb" aria-label="Breadcrumb">
@@ -249,16 +275,16 @@ if (!project) {
         <div class="mt-3 flex flex-wrap gap-2">${project.t.map(technology => `<span class="project-tag rounded-xl px-3 py-2 text-xs font-semibold">${escapeProjectHtml(technology)}</span>`).join("")}</div>
         <div class="mt-8 flex flex-wrap gap-3">${githubAction}</div>
       </div>
-      <div class="project-art project-gallery" data-project-gallery role="region" aria-label="${name} project previews" aria-roledescription="carousel" tabindex="0" style="--project-accent:${escapeProjectHtml(project.accent || "#8B5CF6")}">
+      <div class="project-art project-gallery${hasRealScreenshots ? " project-gallery-real" : ""}" data-project-gallery role="region" aria-label="${name} project previews" aria-roledescription="carousel" tabindex="0" style="--project-accent:${escapeProjectHtml(project.accent || "#8B5CF6")}">
         <div class="project-gallery-slides">
-          ${previews.map((screen, index) => `<div class="project-gallery-slide${index === 0 ? " is-active" : ""}" data-title="${escapeProjectHtml(screen.title)}" aria-hidden="${index !== 0}">
+          ${previews.map((screen, index) => `<div class="project-gallery-slide${index === 0 ? " is-active" : ""}${screen.image ? " project-gallery-real-slide" : ""}" data-title="${escapeProjectHtml(screen.title)}" data-description="${escapeProjectHtml(screen.description || "")}" aria-hidden="${index !== 0}">
             <img src="${createPreviewImage(project, screen, index)}" alt="${name} ${escapeProjectHtml(screen.title)} preview" ${index === 0 ? 'fetchpriority="high"' : 'loading="lazy"'}/>
           </div>`).join("")}
         </div>
         <div class="project-gallery-shade"></div>
-        <div class="project-gallery-top"><span>PROJECT PREVIEW</span><span class="project-gallery-mockup">MOCKUP</span></div>
+        <div class="project-gallery-top"><span>${hasRealScreenshots ? project.id === "healthyme" ? "WEB & APP SCREENS" : "SYSTEM SCREENSHOTS" : "PROJECT PREVIEW"}</span><span class="project-gallery-mockup">${hasRealScreenshots ? "REAL UI" : "MOCKUP"}</span></div>
         <div class="project-gallery-bottom">
-          <div class="project-gallery-meta"><div><p data-gallery-caption></p><span class="project-gallery-note">Sample UI · replace with your screenshots anytime</span></div><span class="project-gallery-count mono" data-gallery-count></span></div>
+          <div class="project-gallery-meta"><div><p data-gallery-caption></p><span class="project-gallery-note" data-gallery-description>Sample UI · replace with your screenshots anytime</span></div><span class="project-gallery-count mono" data-gallery-count></span></div>
           <div class="project-gallery-controls">
             <div class="project-gallery-dots">${previews.map((screen, index) => `<button type="button" class="project-gallery-dot" data-gallery-dot aria-label="Show preview ${index + 1}: ${escapeProjectHtml(screen.title)}" ${index === 0 ? 'aria-current="true"' : ""}></button>`).join("")}</div>
             <div class="project-gallery-buttons">

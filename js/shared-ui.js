@@ -1,6 +1,6 @@
 function Marquee() {
   const t = ["React", "Node.js", "Tailwind CSS", "Supabase", "PostgreSQL", "Chart.js", "Figma", "Git", "Jira", "UI/UX"];
-  return html`<div class="border-y overflow-hidden py-5" style=${{ borderColor: "var(--line)" }}><div class="mq flex w-max mono text-sm text-zinc-500">${[...t, ...t].map((x, i) => html`<span key=${i} class="flex items-center gap-12 pr-12 whitespace-nowrap">${x}<i class="w-1.5 h-1.5 rounded-full" style=${{ background: "var(--acc)" }}></i></span>`)}</div></div>`;
+  return html`<div class="border-y overflow-hidden py-5" style=${{ borderColor: "var(--line)" }}><div class="mq flex w-max mono text-sm text-zinc-500">${[...t, ...t].map((x, i) => html`<span key=${i} class="flex items-center gap-12 pr-12 whitespace-nowrap">${x}<${TechIcon} n=${x} c=${"var(--acc)"} s=${20}/></span>`)}</div></div>`;
 }
 
 function FadeUp({ children, delay = 0, className }) {

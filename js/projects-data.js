@@ -28,7 +28,8 @@ const PROJECTS = [
     f: [
       "Visualize skill profiles with interactive Chart.js radar and bar charts.",
       "Build and present a working web-app prototype during a three-day hackathon.",
-      "Selected by SEDA for enterprise development."
+      "Selected by SEDA for enterprise development.",
+      "Premium plans include AI-assisted resume analysis, mock interviews, and career-roadmap tools."
     ],
     t: ["HTML5", "CSS3", "JavaScript", "Chart.js"],
     github: "https://github.com/landmark-168/futureready-ai"
@@ -39,8 +40,8 @@ const PROJECTS = [
     n: "HealthyMe",
     accent: "#34D399",
     g: "from-emerald-500/50 to-teal-900/60",
-    d: "A web app for exploring food nutrition and exercise programs.",
-    summary: "HealthyMe is an online fitness and wellness application with user accounts, food and calorie information, and guided exercise programs. Administrators can manage food entries and workout content.",
+    d: "A wellness website and mobile app for nutrition, health tracking, and exercise.",
+    summary: "HealthyMe combines a wellness website and mobile app for food and calorie tracking, personalized activity plans, and body measurements. Administrators can manage food and workout content.",
     f: [
       "Browse and search food entries with calorie and serving information.",
       "View exercise programs and their descriptions and video content.",
